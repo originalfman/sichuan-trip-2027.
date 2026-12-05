@@ -315,7 +315,7 @@ cred.innerHTML = "Photos from Wikimedia Commons: " + stops.filter(s=>PHOTOS[s.id
 
 try {
   const map = L.map("map", {scrollWheelZoom:false});
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {maxZoom:19, subdomains:"abcd", attribution:"&copy; OpenStreetMap contributors &copy; CARTO"}).addTo(map);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, attribution:"Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors"}).addTo(map);
   const route = [[30.66,104.07],[33.2600421,103.9185994],[32.748741,103.82319],[32.647151,103.600804],[30.66,104.07],[29.520252,103.339445],[29.5441309,103.7715369],[29.5630,106.5516]];
   L.polyline(route, {color:"#1d2321", weight:2, opacity:.45, dashArray:"6 6"}).addTo(map);
   L.circleMarker([30.66,104.07], {radius:9, color:"#fff", weight:2, fillColor:C.chengdu, fillOpacity:1}).addTo(map)
