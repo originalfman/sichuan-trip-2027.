@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sichuan and Chongqing: Two Weeks, July 2027</title>
+<meta name="description" content="A 15 day family route through Chengdu, Jiuzhaigou, Songpan, Mount Emei, Leshan and Chongqing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{
+    --ink:#1d2321; --muted:#5d6763; --line:#e3e7e4; --bg:#fbfaf7; --card:#ffffff;
+    --jade:#1f7a6d; --jade-soft:#e4f1ee; --cinnabar:#c8452f; --gold:#b8892b;
+    --font:"Google Sans Flex","Google Sans",Roboto,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+  a{color:var(--jade)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header.hero{background:linear-gradient(160deg,#0f3f39 0%,#1f7a6d 55%,#2f9a86 100%);color:#fff;padding:72px 0 56px;position:relative;overflow:hidden}
+  header.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%)}
+  .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:13px;opacity:.85;font-weight:600}
+  h1{font-size:clamp(34px,5.2vw,58px);line-height:1.05;margin:12px 0 16px;font-weight:700;letter-spacing:-.01em}
+  .lede{font-size:clamp(18px,2.2vw,21px);max-width:720px;opacity:.95;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:24px;font-weight:700}
+  .stat span{font-size:14px;opacity:.88}
+  nav.toc{position:sticky;top:0;z-index:1000;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+  nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:15px;padding:6px 12px;border-radius:999px}
+  nav.toc a:hover{background:var(--jade-soft);color:var(--jade)}
+  section{padding:56px 0 8px}
+  h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 24px;max-width:760px}
+  .tldr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--cinnabar);border-radius:14px;padding:22px 26px}
+  .tldr ul{margin:0;padding-left:20px}
+  .tldr li{margin:6px 0}
+  #map{height:520px;border-radius:16px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px;color:var(--muted)}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .phase{margin:28px 0 8px;display:flex;align-items:baseline;gap:12px}
+  .phase h3{margin:0;font-size:22px}
+  .phase .tag{font-size:13px;font-weight:600;color:#fff;padding:3px 10px;border-radius:999px}
+  .days{display:grid;gap:12px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:86px 1fr;gap:14px}
+  .day .when b{display:block;font-size:22px;font-weight:700;line-height:1}
+  .day .when span{font-size:13px;color:var(--muted)}
+  .day p{margin:0}
+  .day .night{font-size:13px;color:var(--muted);margin-top:6px}
+  .day .links{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;text-decoration:none;background:var(--jade-soft);color:var(--jade);padding:4px 10px;border-radius:999px;font-weight:500}
+  .chip:hover{background:var(--jade);color:#fff}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15.5px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f3f5f3;font-weight:600;font-size:14px;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  tr.total td{font-weight:700;background:#f8faf9}
+  .scroll{overflow-x:auto}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card h3{margin:0 0 8px;font-size:19px}
+  .card ul,.card ol{margin:0;padding-left:20px}
+  .card li{margin:5px 0}
+  .note{font-size:14px;color:var(--muted);margin-top:10px}
+  footer{margin-top:64px;padding:30px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer ul{padding-left:18px}
+  .day.has-photo{grid-template-columns:86px 1fr 260px}
+  .day .ph{position:relative;margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e9ecea}
+  .day .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .day .ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:11px;color:#fff;padding:14px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .day .ph figcaption a{color:#fff}
+  .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px}
+  .gallery a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .gallery a:hover img{transform:scale(1.05)}
+  .gallery span{position:absolute;left:8px;bottom:6px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  header.hero{background:linear-gradient(160deg,rgba(15,63,57,.92) 0%,rgba(31,122,109,.78) 60%,rgba(47,154,134,.55) 100%),url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg/1280px-1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg') center/cover}
+  .leaflet-popup-content img{width:220px;height:140px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
+  @media (max-width:760px){
+    .day.has-photo{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid2{grid-template-columns:1fr}
+    .day{grid-template-columns:1fr;gap:6px}
+    #map{height:400px}
+    body{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Family trip plan &middot; Summer 2027</div>
+    <h1>Pandas, peaks and the river city</h1>
+    <p class="lede">Fifteen days through Sichuan and Chongqing. The first week follows Louis Cole's father and son route north to Jiuzhaigou and Songpan. The second week heads south to Mount Emei, the Leshan Giant Buddha and Chongqing.</p>
+    <div class="stats">
+      <div class="stat"><b>15 days</b><span>Sat 24 Jul to Sat 7 Aug</span></div>
+      <div class="stat"><b>5 bases</b><span>13 nights in China</span></div>
+      <div class="stat"><b>5 trains</b><span>bullet trains between stops</span></div>
+      <div class="stat"><b>&pound;7.7k to &pound;13.6k</b><span>four adults, flights included</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#tldr">TL;DR</a><a href="#map-section">Map</a><a href="#itinerary">Day by day</a><a href="#flights">Flights</a><a href="#hotels">Hotels</a><a href="#budget">Budget</a><a href="#practical">Practical</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="tldr">
+  <h2>TL;DR</h2>
+  <div class="tldr"><ul>
+    <li><b>Route:</b> Chengdu, Jiuzhaigou, Huanglong and Songpan, back to Chengdu, then Mount Emei, Leshan and Chongqing.</li>
+    <li><b>Flights:</b> open jaw. Air China nonstop Heathrow to Chengdu out; Tianjin Airlines nonstop Chongqing to Heathrow home.</li>
+    <li><b>Entry:</b> no visa needed. British passports get 30 days visa free, extended to the end of 2028.</li>
+    <li><b>Weather:</b> rainy season and China's school holidays. Expect short showers, full waterfalls and crowds. Start early every day.</li>
+    <li><b>Altitude:</b> Jiuzhaigou, Huanglong, Songpan and Emei's Golden Summit all sit near or above 3,000m. The plan builds in slow days.</li>
+  </ul></div>
+</section>
+
+<section id="map-section">
+  <h2>The route</h2>
+  <p class="sub">Tap any pin for the stop and a Google Maps link.</p>
+  <div id="map" role="img" aria-label="Map of the route across Sichuan and Chongqing"></div>
+  <div class="legend">
+    <span><i style="background:#1f7a6d"></i>Chengdu</span>
+    <span><i style="background:#c8452f"></i>North loop</span>
+    <span><i style="background:#b8892b"></i>Emei and Leshan</span>
+    <span><i style="background:#4b5bb5"></i>Chongqing</span>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="itinerary">
+  <h2>Day by day</h2>
+  <p class="sub">Chengdu comes first so everyone gets over jet lag at 500m before climbing towards 3,000m.</p>
+  <div id="days"></div>
+</section>
+
+<section id="flights">
+  <h2>Flights</h2>
+  <p class="sub">Fly into Chengdu and home from Chongqing. It saves a day of backtracking.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Leg</th><th>Airline</th><th>Route</th><th>Day</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Out</td><td>Air China</td><td>Heathrow to Chengdu Tianfu</td><td>Sat 24 Jul (flies Tue, Thu, Sat)</td><td>About 10h 40m, lands next afternoon</td></tr>
+      <tr><td>Home</td><td>Tianjin Airlines</td><td>Chongqing to Heathrow</td><td>Sat 7 Aug (flies Wed, Sat)</td><td>15:00 to 19:00 local, about 12h</td></tr>
+      <tr><td>Fallback home</td><td>Air China</td><td>Chengdu Tianfu to Heathrow</td><td>Tue, Thu, Sat</td><td>About 11h 30m</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Budget about &pound;800 to &pound;1,100 per person in economy. This is an estimate: summer fares climb fast, so book by early spring 2027 and confirm the summer 2027 timetable first.</p>
+</section>
+
+<section id="hotels">
+  <h2>Hotels</h2>
+  <p class="sub">Two rooms a night for four adults. Prices are approximate &ldquo;from&rdquo; rates per room.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Stop</th><th>Nights</th><th>Luxe pick</th><th>Smart pick</th></tr></thead>
+    <tbody>
+      <tr><td>Chengdu</td><td>3 + 1</td><td>The Temple House, Taikoo Li &middot; about &pound;240</td><td>Chengdu Heritage Hotel, Taikoo Li &middot; about &pound;70</td></tr>
+      <tr><td>Jiuzhaigou</td><td>2</td><td>InterContinental Resort Jiuzhai Paradise, with hot spring pools &middot; about &pound;90</td><td>Holiday Inn Express, 600m from the park gate &middot; about &pound;50</td></tr>
+      <tr><td>Songpan</td><td>1</td><td>Songzhou Ancient City No.1 Courtyard &middot; about &pound;105</td><td>Doranda V Hotel &middot; about &pound;25</td></tr>
+      <tr><td>Mount Emei</td><td>2</td><td>Hot spring resort near Baoguo Temple &middot; about &pound;120</td><td>Guanjiantang Hot Spring Chinese Inn &middot; about &pound;60</td></tr>
+      <tr><td>Chongqing</td><td>4</td><td>Raffles Chongqing, river view &middot; about &pound;200</td><td>Jiefangbei or Hongyadong area hotel &middot; about &pound;70</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="budget">
+  <h2>Budget for four adults</h2>
+  <p class="sub">On the luxe plan, hotels overtake flights as the biggest cost. That is the place to trim.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th class="num">Smart (&pound;)</th><th class="num">Luxe (&pound;)</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Flights, open jaw economy</td><td class="num">3,200</td><td class="num">4,400</td><td>Estimate, &pound;800 to &pound;1,100 a head</td></tr>
+      <tr><td>Hotels, 13 nights, two rooms</td><td class="num">1,610</td><td class="num">4,620</td><td>Picks above</td></tr>
+      <tr><td>Bullet trains</td><td class="num">220</td><td class="num">350</td><td>Second or first class</td></tr>
+      <tr><td>Sights and park tickets</td><td class="num">500</td><td class="num">500</td><td>Jiuzhaigou CNY 280, Emei CNY 160 plus cable cars, Panda Base, Leshan, Huanglong, Wulong</td></tr>
+      <tr><td>Cars, transfers, guides</td><td class="num">600</td><td class="num">1,300</td><td>Luxe adds English speaking guides</td></tr>
+      <tr><td>Food and shows</td><td class="num">1,600</td><td class="num">2,400</td><td>About &pound;115 to &pound;170 a day</td></tr>
+      <tr class="total"><td>Total</td><td class="num">7,730</td><td class="num">13,570</td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="practical">
+  <h2>Practical</h2>
+  <div class="grid2">
+    <div class="card"><h3>Apps to set up before leaving</h3><ul>
+      <li><b>Alipay and WeChat Pay</b>, linked to a UK card.</li>
+      <li><b>12306</b>, the official rail app. It accepts passport registration.</li>
+      <li><b>Trip.com</b> for park tickets, trains and hotels.</li>
+      <li>An eSIM with a roaming data plan.</li>
+    </ul></div>
+    <div class="card"><h3>Altitude and weather</h3><ul>
+      <li>Take arrival days in the mountains slowly. Drink plenty, skip alcohol.</li>
+      <li>Headache or nausea that will not settle means going down.</li>
+      <li>Pack waterproofs, grippy shoes, sunscreen and a warm layer.</li>
+      <li>Heavy rain can close mountain roads. Check the forecast each morning.</li>
+    </ul></div>
+    <div class="card"><h3>Booking order</h3><ol>
+      <li>Flights, by early spring 2027.</li>
+      <li>Hotels, with free cancellation.</li>
+      <li>Panda Base, online only with passports.</li>
+      <li>Jiuzhaigou tickets, 7 to 14 days ahead.</li>
+      <li>Mount Emei timed slots, 1 to 3 days ahead.</li>
+      <li>Trains on 12306, about 15 days out.</li>
+      <li>Private cars and guides, a month ahead.</li>
+    </ol></div>
+    <div class="card"><h3>Swaps</h3><ul>
+      <li>Drop Huanglong if the altitude bites or heavy rain is forecast.</li>
+      <li>Sleep on Emei's summit for sunrise over the sea of clouds. Rooms up there are basic.</li>
+      <li>Swap Wulong for the Dazu Rock Carvings, or a short Yangtze river trip.</li>
+    </ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Inspired by FunForLouis, &ldquo;I Surprised My Dad With an Adventure in China&rdquo; (November and December 2026). Prices and timetables were checked in December 2026 and will change; confirm before booking.</p>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=z4LWOsSGOhU" rel="noopener">FunForLouis, Episode 1</a> and <a href="https://www.youtube.com/watch?v=yPa2e72jmMs" rel="noopener">Episode 2</a></li>
+    <li><a href="https://www.travelchinaguide.com/cityguides/sichuan/chengdu-to-jiuzhaigou.htm" rel="noopener">Chengdu to Jiuzhaigou trains</a></li>
+    <li><a href="https://sg.trip.com/blog/jiuzhaigou-valley-guide/" rel="noopener">Jiuzhaigou tickets</a> and <a href="https://www.trip.com/blog/mount-emei" rel="noopener">Mount Emei tickets</a></li>
+    <li><a href="https://www.panda.org.cn/en/service/ticket/" rel="noopener">Chengdu Panda Base</a></li>
+    <li><a href="https://www.wanderlustmagazine.com/news/china-extends-visa-free-entry-until-the-end-of-2028/" rel="noopener">Visa free entry to 2028</a></li>
+  </ul>
+  <p id="credits"></p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const C = {chengdu:"#1f7a6d", north:"#c8452f", south:"#b8892b", cq:"#4b5bb5"};
+const gm = (name, lat, lng, pid) => pid
+  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}&query_place_id=${pid}`
+  : `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+
+const stops = [
+  {id:"panda", name:"Chengdu Panda Base", lat:30.732969, lng:104.14581, pid:"ChIJ8VuaD-DQ7zYRd5EYh3BjzdM", g:"chengdu", note:"Day 3. Be at the gate before 7:30."},
+  {id:"dujiang", name:"Dujiangyan Irrigation System", lat:31.0051649, lng:103.6075308, pid:"ChIJq9QOqsgG8DYRvQFhaS4AKkU", g:"chengdu", note:"Day 4 day trip with Qingcheng Mountain."},
+  {id:"jiuzhai", name:"Jiuzhai Valley National Park", lat:33.2600421, lng:103.9185994, pid:"ChIJKWccnva99zYRxgz2tcjo_ck", g:"north", note:"Day 6. Last entry 14:00."},
+  {id:"huanglong", name:"Huanglong", lat:32.748741, lng:103.82319, pid:"ChIJpfjlCv1r9zYR_B5ruo_Arwg", g:"north", note:"Day 7 morning. Cable car up, walk down."},
+  {id:"songpan", name:"Songzhou Ancient City", lat:32.647151, lng:103.600804, pid:"ChIJjc5VO_he9zYRIYVU-0pz7G0", g:"north", note:"Days 7 and 8. Walls and dinner show."},
+  {id:"emei", name:"Golden Summit, Mount Emei", lat:29.520252, lng:103.339445, pid:"ChIJvUDRW9zi5TYRODCpCZn4LiY", g:"south", note:"Day 10. Bus and cable car to 3,099m."},
+  {id:"leshan", name:"Leshan Giant Buddha", lat:29.5441309, lng:103.7715369, pid:"ChIJU3qsm2FO7zYRPkQca_RClhI", g:"south", note:"Day 11 morning. Boat or cliff stairs."},
+  {id:"liziba", name:"Liziba station", lat:29.552912, lng:106.537744, pid:"ChIJ0xGJvrQ0kzYRST6Mr6HT5kc", g:"cq", note:"Day 12. Monorail through a building."},
+  {id:"hongya", name:"Hongyadong", lat:29.561976, lng:106.577535, pid:"ChIJmahOdYE0kzYRdS8vX21M4go", g:"cq", note:"Day 12 evening. Lights after sunset."},
+  {id:"wulong", name:"Three Natural Bridges, Wulong", lat:29.428487, lng:107.795378, pid:"ChIJE6CWTULEkzYRq-uUeYiIhro", g:"cq", note:"Day 13 day trip, 3h each way."}
+];
+const PHOTOS = {"panda": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Panda_eating_bamboo_in_Panda_Base.jpg/1280px-Panda_eating_bamboo_in_Panda_Base.jpg", "by": "MspreilsCN", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Panda_eating_bamboo_in_Panda_Base.jpg"}, "dujiang": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Dujiangyan_Irrigation_System_%2850619502968%29.jpg/1280px-Dujiangyan_Irrigation_System_%2850619502968%29.jpg", "by": "Hugh Llewelyn", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Dujiangyan_Irrigation_System_(50619502968).jpg"}, "jiuzhai": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg/1280px-1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg", "by": "Chensiyuan", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg"}, "huanglong": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/1_huanglong_pools_aerial_2011.jpg/1280px-1_huanglong_pools_aerial_2011.jpg", "by": "Chensiyuan", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:1_huanglong_pools_aerial_2011.jpg"}, "songpan": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Aerial_perspective_of_the_Songpan_Ancient_City_walls_and_fort._October_2023.jpg/1280px-Aerial_perspective_of_the_Songpan_Ancient_City_walls_and_fort._October_2023.jpg", "by": "Bob Tan", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_the_Songpan_Ancient_City_walls_and_fort._October_2023.jpg"}, "emei": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg/1280px-%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg", "by": "George N", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg"}, "leshan": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/36275-Leshan_%2849067653383%29.jpg/1280px-36275-Leshan_%2849067653383%29.jpg", "by": "xiquinhosilva", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:36275-Leshan_(49067653383).jpg"}, "liziba": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png/1280px-%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png", "by": "David290", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png"}, "hongya": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Hongyadong_night_lights_Chongqing.jpg/1280px-Hongyadong_night_lights_Chongqing.jpg", "by": "Lianguanlun", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Hongyadong_night_lights_Chongqing.jpg"}, "wulong": {"src": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Three_Natural_Bridges_CNS_2024_%283%29.png", "by": "China News Service", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Three_Natural_Bridges_CNS_2024_(3).png"}};
+const S = Object.fromEntries(stops.map(s => [s.id, s]));
+
+const days = [
+  {phase:"Chengdu", g:"chengdu", items:[
+    {n:1, d:"Sat 24 Jul", t:"Evening Air China flight from Heathrow.", night:"On board"},
+    {n:2, d:"Sun 25 Jul", t:"Land at Tianfu early afternoon. Car to the city (1h). Easy walk round Taikoo Li, hot pot dinner.", night:"Chengdu"},
+    {n:3, d:"Mon 26 Jul", t:"Panda Base at opening; the pandas sleep through the summer heat, so the first two hours matter most. Afternoon in a People's Park teahouse and Kuanzhai Alley. Evening Sichuan opera face changing show.", night:"Chengdu", s:["panda"]},
+    {n:4, d:"Tue 27 Jul", t:"Day trip by car (about 1h each way): Dujiangyan, a 2,000 year old irrigation system still in use, then a morning hike on Qingcheng Mountain, birthplace of Taoism.", night:"Chengdu", s:["dujiang"]}
+  ]},
+  {phase:"The north loop", g:"north", items:[
+    {n:5, d:"Wed 28 Jul", t:"10:29 bullet train, Chengdu East to Huanglong Jiuzhai (about 2h). Private car to Jiuzhaigou (1.5 to 2h). Rest, drink water, no exertion.", night:"Jiuzhaigou"},
+    {n:6, d:"Thu 29 Jul", t:"Full day in Jiuzhaigou. Be at the gate for opening; last entry 14:00. Park buses link Nuorilang, Pearl Shoal, Five Flower Lake and Long Lake. Evening Tibetan folk dance show.", night:"Jiuzhaigou", s:["jiuzhai"]},
+    {n:7, d:"Fri 30 Jul", t:"Morning at Huanglong's travertine pools if everyone feels fine at altitude (top above 3,500m). Afternoon car to Songpan. Dinner show in the old town, as in Louis's Episode 2.", night:"Songpan", s:["huanglong","songpan"]},
+    {n:8, d:"Sat 31 Jul", t:"Walk the Ming dynasty walls, short hike to a lookout, Red Army Long March memorial. Afternoon bullet train to Chengdu East (about 1.5h).", night:"Chengdu"}
+  ]},
+  {phase:"Emei and Leshan", g:"south", items:[
+    {n:9, d:"Sun 1 Aug", t:"Bullet train to Emeishan (1 to 1.5h). Afternoon at Baoguo Temple at the foot of the mountain. Hot spring hotel.", night:"Mount Emei"},
+    {n:10, d:"Mon 2 Aug", t:"Early shuttle and cable car to the 3,099m Golden Summit and its gilded Samantabhadra statue. Walk down past Wannian Temple; watch your bags near the monkeys.", night:"Mount Emei", s:["emei"]},
+    {n:11, d:"Tue 3 Aug", t:"Leshan Giant Buddha, 71m tall and carved into the cliff 1,300 years ago. See it by boat or by the cliff stairs. Lunch on Leshan's snack streets. Afternoon train to Chongqing (about 2h).", night:"Chongqing", s:["leshan"]}
+  ]},
+  {phase:"Chongqing", g:"cq", items:[
+    {n:12, d:"Wed 4 Aug", t:"Liziba, where the monorail runs through an apartment block, the Yangtze River cable car, and Hongyadong lit up at night.", night:"Chongqing", s:["liziba","hongya"]},
+    {n:13, d:"Thu 5 Aug", t:"Day trip to Wulong Karst (about 3h each way): giant natural bridges and gorges. Or the Dazu Rock Carvings (about 2h).", night:"Chongqing", s:["wulong"]},
+    {n:14, d:"Fri 6 Aug", t:"Slow day. Ciqikou old town in the morning, farewell Chongqing hot pot at night.", night:"Chongqing"},
+    {n:15, d:"Sat 7 Aug", t:"Morning to pack. 15:00 Tianjin Airlines flight, landing at Heathrow 19:00.", night:"Home"}
+  ]}
+];
+
+const tagNames = {chengdu:"Days 1 to 4", north:"Days 5 to 8", south:"Days 9 to 11", cq:"Days 12 to 15"};
+const host = document.getElementById("days");
+days.forEach(p => {
+  const h = document.createElement("div");
+  h.className = "phase";
+  h.innerHTML = `<h3>${p.phase}</h3><span class="tag" style="background:${C[p.g]}">${tagNames[p.g]}</span>`;
+  host.appendChild(h);
+  const list = document.createElement("div");
+  list.className = "days";
+  p.items.forEach(d => {
+    const links = (d.s||[]).map(id => { const s = S[id]; return `<a class="chip" target="_blank" rel="noopener" href="${gm(s.name,s.lat,s.lng,s.pid)}">${s.name} &#8599;</a>`; }).join("");
+    const el = document.createElement("div");
+    const pk = (d.s||[]).find(id => PHOTOS[id]);
+    const ph = pk ? `<figure class="ph"><img loading="lazy" src="${PHOTOS[pk].src}" alt="${S[pk].name}"><figcaption>Photo: <a target="_blank" rel="noopener" href="${PHOTOS[pk].page}">${PHOTOS[pk].by}</a>, ${PHOTOS[pk].lic}</figcaption></figure>` : "";
+    el.className = pk ? "day has-photo" : "day";
+    el.innerHTML = `<div class="when"><b>Day ${d.n}</b><span>${d.d}</span></div><div><p>${d.t}</p><div class="night">Night: ${d.night}</div>${links ? `<div class="links">${links}</div>` : ""}</div>${ph}`;
+    list.appendChild(el);
+  });
+  host.appendChild(list);
+});
+
+const gal = document.getElementById("gallery");
+stops.forEach(s => { if (!PHOTOS[s.id]) return; const a = document.createElement("a"); a.href = gm(s.name,s.lat,s.lng,s.pid); a.target="_blank"; a.rel="noopener"; a.innerHTML = `<img loading="lazy" src="${PHOTOS[s.id].src}" alt="${s.name}"><span>${s.name}</span>`; gal.appendChild(a); });
+const cred = document.getElementById("credits");
+cred.innerHTML = "Photos from Wikimedia Commons: " + stops.filter(s=>PHOTOS[s.id]).map(s => `${s.name} by <a target="_blank" rel="noopener" href="${PHOTOS[s.id].page}">${PHOTOS[s.id].by}</a> (${PHOTOS[s.id].lic})`).join("; ") + ".";
+
+try {
+  const map = L.map("map", {scrollWheelZoom:false});
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
+  const route = [[30.66,104.07],[33.2600421,103.9185994],[32.748741,103.82319],[32.647151,103.600804],[30.66,104.07],[29.520252,103.339445],[29.5441309,103.7715369],[29.5630,106.5516]];
+  L.polyline(route, {color:"#1d2321", weight:2, opacity:.45, dashArray:"6 6"}).addTo(map);
+  L.circleMarker([30.66,104.07], {radius:9, color:"#fff", weight:2, fillColor:C.chengdu, fillOpacity:1}).addTo(map)
+    .bindPopup(`<b>Chengdu</b><br>Base for 4 nights.<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chengdu">Open in Google Maps</a>`);
+  const bounds = [];
+  stops.forEach(s => {
+    bounds.push([s.lat, s.lng]);
+    L.circleMarker([s.lat, s.lng], {radius:8, color:"#fff", weight:2, fillColor:C[s.g], fillOpacity:1}).addTo(map)
+      .bindPopup(`${PHOTOS[s.id] ? `<img src="${PHOTOS[s.id].src}" alt="${s.name}">` : ""}<b>${s.name}</b><br>${s.note}<br><a target="_blank" rel="noopener" href="${gm(s.name,s.lat,s.lng,s.pid)}">Open in Google Maps</a>`);
+  });
+  map.fitBounds(bounds, {padding:[30,30]});
+} catch (e) {
+  document.getElementById("map").innerHTML = '<p style="padding:20px">The map could not load. Use the Google Maps links in the day by day plan.</p>';
+}
+</script>
+</body>
+</html>
