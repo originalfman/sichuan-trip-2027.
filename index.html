@@ -81,6 +81,8 @@
   .gallery a:hover img{transform:scale(1.05)}
   .gallery span{position:absolute;left:8px;bottom:6px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.7)}
   header.hero{background:linear-gradient(160deg,rgba(15,63,57,.92) 0%,rgba(31,122,109,.78) 60%,rgba(47,154,134,.55) 100%),url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg/1280px-1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg') center/cover}
+  .leaflet-tooltip.lbl{background:rgba(255,255,255,.92);border:none;box-shadow:0 1px 4px rgba(0,0,0,.2);font:600 12px var(--font);color:var(--ink);padding:2px 7px}
+  .leaflet-tooltip.lbl:before{display:none}
   .leaflet-popup-content img{width:220px;height:140px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
   @media (max-width:760px){
     .day.has-photo{grid-template-columns:1fr}
@@ -245,16 +247,16 @@ const gm = (name, lat, lng, pid) => pid
   : `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
 
 const stops = [
-  {id:"panda", name:"Chengdu Panda Base", lat:30.732969, lng:104.14581, pid:"ChIJ8VuaD-DQ7zYRd5EYh3BjzdM", g:"chengdu", note:"Day 3. Be at the gate before 7:30."},
-  {id:"dujiang", name:"Dujiangyan Irrigation System", lat:31.0051649, lng:103.6075308, pid:"ChIJq9QOqsgG8DYRvQFhaS4AKkU", g:"chengdu", note:"Day 4 day trip with Qingcheng Mountain."},
-  {id:"jiuzhai", name:"Jiuzhai Valley National Park", lat:33.2600421, lng:103.9185994, pid:"ChIJKWccnva99zYRxgz2tcjo_ck", g:"north", note:"Day 6. Last entry 14:00."},
-  {id:"huanglong", name:"Huanglong", lat:32.748741, lng:103.82319, pid:"ChIJpfjlCv1r9zYR_B5ruo_Arwg", g:"north", note:"Day 7 morning. Cable car up, walk down."},
-  {id:"songpan", name:"Songzhou Ancient City", lat:32.647151, lng:103.600804, pid:"ChIJjc5VO_he9zYRIYVU-0pz7G0", g:"north", note:"Days 7 and 8. Walls and dinner show."},
-  {id:"emei", name:"Golden Summit, Mount Emei", lat:29.520252, lng:103.339445, pid:"ChIJvUDRW9zi5TYRODCpCZn4LiY", g:"south", note:"Day 10. Bus and cable car to 3,099m."},
-  {id:"leshan", name:"Leshan Giant Buddha", lat:29.5441309, lng:103.7715369, pid:"ChIJU3qsm2FO7zYRPkQca_RClhI", g:"south", note:"Day 11 morning. Boat or cliff stairs."},
-  {id:"liziba", name:"Liziba station", lat:29.552912, lng:106.537744, pid:"ChIJ0xGJvrQ0kzYRST6Mr6HT5kc", g:"cq", note:"Day 12. Monorail through a building."},
-  {id:"hongya", name:"Hongyadong", lat:29.561976, lng:106.577535, pid:"ChIJmahOdYE0kzYRdS8vX21M4go", g:"cq", note:"Day 12 evening. Lights after sunset."},
-  {id:"wulong", name:"Three Natural Bridges, Wulong", lat:29.428487, lng:107.795378, pid:"ChIJE6CWTULEkzYRq-uUeYiIhro", g:"cq", note:"Day 13 day trip, 3h each way."}
+  {id:"panda", short:"Panda Base", name:"Chengdu Panda Base", lat:30.732969, lng:104.14581, pid:"ChIJ8VuaD-DQ7zYRd5EYh3BjzdM", g:"chengdu", note:"Day 3. Be at the gate before 7:30."},
+  {id:"dujiang", short:"Dujiangyan", name:"Dujiangyan Irrigation System", lat:31.0051649, lng:103.6075308, pid:"ChIJq9QOqsgG8DYRvQFhaS4AKkU", g:"chengdu", note:"Day 4 day trip with Qingcheng Mountain."},
+  {id:"jiuzhai", short:"Jiuzhaigou", name:"Jiuzhai Valley National Park", lat:33.2600421, lng:103.9185994, pid:"ChIJKWccnva99zYRxgz2tcjo_ck", g:"north", note:"Day 6. Last entry 14:00."},
+  {id:"huanglong", short:"Huanglong", name:"Huanglong", lat:32.748741, lng:103.82319, pid:"ChIJpfjlCv1r9zYR_B5ruo_Arwg", g:"north", note:"Day 7 morning. Cable car up, walk down."},
+  {id:"songpan", short:"Songpan", name:"Songzhou Ancient City", lat:32.647151, lng:103.600804, pid:"ChIJjc5VO_he9zYRIYVU-0pz7G0", g:"north", note:"Days 7 and 8. Walls and dinner show."},
+  {id:"emei", short:"Mount Emei", name:"Golden Summit, Mount Emei", lat:29.520252, lng:103.339445, pid:"ChIJvUDRW9zi5TYRODCpCZn4LiY", g:"south", note:"Day 10. Bus and cable car to 3,099m."},
+  {id:"leshan", short:"Leshan Buddha", name:"Leshan Giant Buddha", lat:29.5441309, lng:103.7715369, pid:"ChIJU3qsm2FO7zYRPkQca_RClhI", g:"south", note:"Day 11 morning. Boat or cliff stairs."},
+  {id:"liziba", short:"Liziba", name:"Liziba station", lat:29.552912, lng:106.537744, pid:"ChIJ0xGJvrQ0kzYRST6Mr6HT5kc", g:"cq", note:"Day 12. Monorail through a building."},
+  {id:"hongya", short:"Hongyadong", name:"Hongyadong", lat:29.561976, lng:106.577535, pid:"ChIJmahOdYE0kzYRdS8vX21M4go", g:"cq", note:"Day 12 evening. Lights after sunset."},
+  {id:"wulong", short:"Wulong", name:"Three Natural Bridges, Wulong", lat:29.428487, lng:107.795378, pid:"ChIJE6CWTULEkzYRq-uUeYiIhro", g:"cq", note:"Day 13 day trip, 3h each way."}
 ];
 const PHOTOS = {"panda": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Panda_eating_bamboo_in_Panda_Base.jpg/1280px-Panda_eating_bamboo_in_Panda_Base.jpg", "by": "MspreilsCN", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Panda_eating_bamboo_in_Panda_Base.jpg"}, "dujiang": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Dujiangyan_Irrigation_System_%2850619502968%29.jpg/1280px-Dujiangyan_Irrigation_System_%2850619502968%29.jpg", "by": "Hugh Llewelyn", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Dujiangyan_Irrigation_System_(50619502968).jpg"}, "jiuzhai": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg/1280px-1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg", "by": "Chensiyuan", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg"}, "huanglong": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/1_huanglong_pools_aerial_2011.jpg/1280px-1_huanglong_pools_aerial_2011.jpg", "by": "Chensiyuan", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:1_huanglong_pools_aerial_2011.jpg"}, "songpan": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Aerial_perspective_of_the_Songpan_Ancient_City_walls_and_fort._October_2023.jpg/1280px-Aerial_perspective_of_the_Songpan_Ancient_City_walls_and_fort._October_2023.jpg", "by": "Bob Tan", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_the_Songpan_Ancient_City_walls_and_fort._October_2023.jpg"}, "emei": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg/1280px-%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg", "by": "George N", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg"}, "leshan": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/36275-Leshan_%2849067653383%29.jpg/1280px-36275-Leshan_%2849067653383%29.jpg", "by": "xiquinhosilva", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:36275-Leshan_(49067653383).jpg"}, "liziba": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png/1280px-%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png", "by": "David290", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png"}, "hongya": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Hongyadong_night_lights_Chongqing.jpg/1280px-Hongyadong_night_lights_Chongqing.jpg", "by": "Lianguanlun", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Hongyadong_night_lights_Chongqing.jpg"}, "wulong": {"src": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Three_Natural_Bridges_CNS_2024_%283%29.png", "by": "China News Service", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Three_Natural_Bridges_CNS_2024_(3).png"}};
 const S = Object.fromEntries(stops.map(s => [s.id, s]));
@@ -313,15 +315,16 @@ cred.innerHTML = "Photos from Wikimedia Commons: " + stops.filter(s=>PHOTOS[s.id
 
 try {
   const map = L.map("map", {scrollWheelZoom:false});
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {maxZoom:19, subdomains:"abcd", attribution:"&copy; OpenStreetMap contributors &copy; CARTO"}).addTo(map);
   const route = [[30.66,104.07],[33.2600421,103.9185994],[32.748741,103.82319],[32.647151,103.600804],[30.66,104.07],[29.520252,103.339445],[29.5441309,103.7715369],[29.5630,106.5516]];
   L.polyline(route, {color:"#1d2321", weight:2, opacity:.45, dashArray:"6 6"}).addTo(map);
   L.circleMarker([30.66,104.07], {radius:9, color:"#fff", weight:2, fillColor:C.chengdu, fillOpacity:1}).addTo(map)
-    .bindPopup(`<b>Chengdu</b><br>Base for 4 nights.<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chengdu">Open in Google Maps</a>`);
+    .bindTooltip("Chengdu",{permanent:true,direction:"right",className:"lbl"}).bindPopup(`<b>Chengdu</b><br>Base for 4 nights.<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chengdu">Open in Google Maps</a>`);
   const bounds = [];
   stops.forEach(s => {
     bounds.push([s.lat, s.lng]);
     L.circleMarker([s.lat, s.lng], {radius:8, color:"#fff", weight:2, fillColor:C[s.g], fillOpacity:1}).addTo(map)
+      .bindTooltip(s.short || s.name, {permanent:true, direction:"right", className:"lbl"})
       .bindPopup(`${PHOTOS[s.id] ? `<img src="${PHOTOS[s.id].src}" alt="${s.name}">` : ""}<b>${s.name}</b><br>${s.note}<br><a target="_blank" rel="noopener" href="${gm(s.name,s.lat,s.lng,s.pid)}">Open in Google Maps</a>`);
   });
   map.fitBounds(bounds, {padding:[30,30]});
